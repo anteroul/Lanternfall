@@ -45,6 +45,18 @@
       "bloomThreshold": 1,
       "bloomScatter": 0.7
     },
+    "fog": {
+      "density": 0.0025,
+      "color": [
+        0.025,
+        0.03,
+        0.06
+      ],
+      "start": 30,
+      "heightFalloff": 0.012,
+      "height": 0,
+      "sky": 0.7
+    },
     "physics": {
       "gravity": [
         0,
