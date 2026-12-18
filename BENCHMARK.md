@@ -1,0 +1,17 @@
+# Benchmark
+
+One row per run of the **Benchmark** scene: a fixed 60-second flight through the valley (low along the river past
+the bank lanterns, over the terraces, up the shrine's steps, then a wide view back over the valley), measured after
+two seconds of settling. Runs come from `npm run bench` in the engine repository's `tests/` (headless Chromium, frame
+rate limit and vsync off, 1920 × 1080) unless the notes say otherwise.
+
+- **fps / 1% low / worst:** the average frame rate, the average of the slowest 1% of frames as a frame rate, and the
+  slowest frame.
+- **CPU / GPU:** the engine's CPU time per frame and the GPU time of all frame graph passes (timestamp queries), in ms.
+- **Draws … triangles:** the renderer's counters (`RenderStats`), averaged over the flight's time (each frame weighs
+  as long as it lasted). *Lights* are the lights drawn,
+  *dropped* the lights in view past the cap; *casters* are shadow-map instances over all cascades.
+
+| Date | Engine | GPU | Browser | Size | fps | 1% low | Worst (ms) | CPU (ms) | GPU (ms) | Draws | Instances | Culled | Lights | Dropped | Casters | Triangles | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-18 | 0.15.0 (4a94679) | AMD RX 6600 (rdna-2) | Chrome 155 | 1920x1080 | 141.5 | 33.3 | 33.2 | 6.69 | 6.35 | 46.9 | 2046 | 3435 | 99.6 | 161.5 | 279 | 53k | Baseline, before Phase 5. A second run: 139.6 / 33.5 / 40.4 ms, CPU 6.81, GPU 6.40. CPU: `render > prepare` 5.9 ms; GPU: `main` 5.4 ms |

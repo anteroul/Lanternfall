@@ -1,0 +1,19 @@
+{
+  "format": "messier-project-folder",
+  "version": 1,
+  "name": "Lanternfall",
+  "startScene": "scenes/Valley.messier",
+  "build": {
+    "title": "Lanternfall",
+    "scenes": [
+      {
+        "id": "scenes/Valley.messier",
+        "enabled": true
+      },
+      {
+        "id": "scenes/Benchmark.messier",
+        "enabled": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "format": "messier-prefab",
+  "version": 3,
+  "root": {
+    "id": "n0",
+    "name": "Lantern",
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "visible": true,
+    "castShadows": true,
+    "children": [
+      {
+        "id": "n1",
+        "name": "Post",
+        "position": [
+          0,
+          0.8,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "castShadows": true,
+        "mesh": {
+          "primitive": "cylinder",
+          "args": [
+            0.05,
+            1.6,
+            8
+          ]
+        },
+        "material": {
+          "name": "Lantern Wood",
+          "baseColor": [
+            0.2,
+            0.12,
+            0.07,
+            1
+          ],
+          "metallic": 0,
+          "roughness": 0.8,
+          "emissive": [
+            0,
+            0,
+            0
+          ],
+          "emissiveStrength": 1,
+          "normalScale": 1,
+          "occlusionStrength": 1,
+          "alphaCutoff": 0,
+          "doubleSided": false,
+          "unlit": false,
+          "blend": "opaque"
+        }
+      },
+      {
+        "id": "n2",
+        "name": "Shade",
+        "position": [
+          0,
+          1.75,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "castShadows": false,
+        "mesh": {
+          "primitive": "cylinder",
+          "args": [
+            0.22,
+            0.42,
+            12
+          ]
+        },
+        "material": {
+          "name": "Lantern Paper",
+          "baseColor": [
+            0.9,
+            0.5,
+            0.25,
+            1
+          ],
+          "metallic": 0,
+          "roughness": 0.9,
+          "emissive": [
+            1,
+            0.5,
+            0.2
+          ],
+          "emissiveStrength": 2.5,
+          "normalScale": 1,
+          "occlusionStrength": 1,
+          "alphaCutoff": 0,
+          "doubleSided": false,
+          "unlit": false,
+          "blend": "opaque"
+        }
+      },
+      {
+        "id": "n3",
+        "name": "Light",
+        "position": [
+          0,
+          1.75,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "visible": true,
+        "castShadows": true,
+        "light": {
+          "type": "point",
+          "color": [
+            1,
+            0.55,
+            0.22
+          ],
+          "intensity": 3,
+          "range": 9,
+          "innerAngle": 20,
+          "outerAngle": 30,
+          "castShadows": true
+        }
+      }
+    ]
+  }
+}

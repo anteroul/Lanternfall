@@ -1,0 +1,22 @@
+# Friction log
+
+What the engine made hard or impossible while building Lanternfall: what was needed, the workaround, what it cost, and
+which roadmap item would remove it. It's the list that orders Phase 5.
+
+## Greybox
+
+- **More lanterns than lights.** 640 lanterns are point lights; the renderer draws at most 128 per frame, the most
+  relevant in view. In the benchmark about 160 lanterns in view go dark every frame (the `Dropped` column): far ones
+  first, so the terraces seen from the shrine are mostly paper shades without light. Every lit pixel also loops over
+  all 128. *No workaround.* → Phase 5, clustered forward lighting.
+- **Spiky frames.** The average is well over 100 fps but the slowest 1% of frames run at about 33 fps. Not yet traced:
+  candidates are the CPU's `render > prepare` (6 ms on average, the bulk of the frame's CPU time) and the local shadow
+  maps being reassigned as the nearest shadow-casting lanterns change. → Measure in the profiler; Phase 5's GPU-driven
+  culling removes most of `prepare`.
+- **No terrain.** The ground is 96 mesh chunks generated into the kit from a heightfield (`src/lanternfall/valley.ts`),
+  and the builder samples the same heightfield to stand things on it; there's no collider, LOD or editing. → Phase 5,
+  terrain.
+- **Grass as objects.** 4,000 tufts are prefab instances, each a `MeshRenderer` the CPU culls and batches every
+  frame, and a few hundred bytes of the scene file each. → Phase 5, GPU-driven culling, then foliage.
+- **A night with no moonlight to speak of.** The gradient sky lights the valley too little to read its shape, and
+  there's no fog to give distance. → Proposed: fog, HDR skies.
