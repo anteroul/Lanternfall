@@ -19,10 +19,11 @@ which roadmap item would remove it. It's the list that orders Phase 5.
 - **No terrain.** The ground is 96 mesh chunks generated into the kit from a heightfield (`src/lanternfall/valley.ts`),
   and the builder samples the same heightfield to stand things on it; there's no collider, LOD or editing. → Phase 5,
   terrain.
+  **Fixed** by Terrain: the ground is a `.terrain` asset (heights and four painted layers) with a collider, chunked
+  detail levels, and sculpting and painting in the editor; the kit shrank from 1.26 MB to 2 KB.
 - **Grass as objects.** 4,000 tufts are prefab instances, each a `MeshRenderer` the CPU culls and batches every
   frame, and a few hundred bytes of the scene file each. → Phase 5, GPU-driven culling, then foliage.
   **Fixed** by Foliage: the grass is one component scattering about 50,000 tufts over the ground, culled on the GPU.
-  Wind and painting where it grows have since arrived. The benchmark flight passes the grass mostly from above its
-  fade distance (about 121 tufts drawn a frame), so it measures foliage little: a low pass through the terraces would.
+  Wind and painting where it grows have since arrived, and the benchmark flight has a low pass through the grass.
 - **A night with no moonlight to speak of.** The gradient sky lights the valley too little to read its shape, and
   there's no fog to give distance. → Proposed: fog, HDR skies.
