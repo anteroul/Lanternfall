@@ -87,7 +87,19 @@
         "maxHeight": 10000,
         "fadeStart": 50,
         "fadeEnd": 110,
-        "castShadows": false
+        "castShadows": false,
+        "windStrength": 0.08,
+        "windSpeed": 0.5,
+        "windDirection": 20,
+        "lodSource": "",
+        "lodDistance": 40,
+        "mask": "",
+        "maskArea": [
+          0,
+          0,
+          0,
+          0
+        ]
       },
       "children": [
         {
