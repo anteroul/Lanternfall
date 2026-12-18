@@ -16,7 +16,7 @@ interface BenchmarkResult {
   cpuMs: number;
   /** GPU time per frame (all passes), where the device can time passes; -1 otherwise. */
   gpuMs: number;
-  /** Average milliseconds per frame of each CPU section ('parent > child') and each GPU pass. */
+  /** Average milliseconds per frame of each CPU section (its path: 'render > prepare > cull + batch') and GPU pass. */
   sections: Record<string, number>;
   passes: Record<string, number>;
 }
@@ -109,8 +109,7 @@ export default class Benchmark extends Script {
     const parents: string[] = [];
     for (const s of profiler.sections) {
       parents[s.depth] = s.name;
-      if (s.depth > 1) continue;
-      const key = s.depth ? parents[0] + ' > ' + s.name : s.name;
+      const key = parents.slice(0, s.depth + 1).join(' > ');
       this.sections.set(key, (this.sections.get(key) ?? 0) + s.ms);
     }
     if (profiler.gpuSupported && profiler.gpu.length) {
