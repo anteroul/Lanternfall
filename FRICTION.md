@@ -27,5 +27,6 @@ which roadmap item would remove it. It's the list that orders Phase 5.
   Wind and painting where it grows have since arrived, and the benchmark flight has a low pass through the grass.
 - **A night with no moonlight to speak of.** The gradient sky lights the valley too little to read its shape, and
   there's no fog to give distance. → Proposed: fog, HDR skies.
-  **Partly fixed** by fog: night mist lies in the valley, so far slopes read as far and the shrine ridge stands out of
-  it. HDR skies (a bright moon in a panorama) are still to come.
+  **Fixed** by fog and HDR skies: night mist lies in the valley, so far slopes read as far and the shrine ridge stands
+  out of it, and the sky is an `.hdr` panorama whose moon, far brighter than white, glows over the ridge and lights its
+  rim.
