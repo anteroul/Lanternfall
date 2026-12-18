@@ -9,7 +9,10 @@ which roadmap item would remove it. It's the list that orders Phase 5.
   relevant in view. In the benchmark about 160 lanterns in view go dark every frame (the `Dropped` column): far ones
   first, so the terraces seen from the shrine are mostly paper shades without light. Every lit pixel also loops over
   all 128. *No workaround.* → Phase 5, clustered forward lighting.
-- **Spiky frames.** The average is well over 100 fps but the slowest 1% of frames run at about 33 fps. Not yet traced:
+  **Fixed** by clustered lighting (Phase 5 step 1): up to 4,096 lights, every lantern in view lights, and each pixel
+  only works through the lights that reach it.
+- **Spiky frames.** The average was well over 100 fps but the slowest 1% of frames ran at about 33 fps (now 120 fps
+  with clustered lighting, so most of it was the light loop). Not yet traced:
   candidates are the CPU's `render > prepare` (6 ms on average, the bulk of the frame's CPU time) and the local shadow
   maps being reassigned as the nearest shadow-casting lanterns change. → Measure in the profiler; Phase 5's GPU-driven
   culling removes most of `prepare`.
