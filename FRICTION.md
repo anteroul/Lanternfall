@@ -22,6 +22,7 @@ which roadmap item would remove it. It's the list that orders Phase 5.
 - **Grass as objects.** 4,000 tufts are prefab instances, each a `MeshRenderer` the CPU culls and batches every
   frame, and a few hundred bytes of the scene file each. → Phase 5, GPU-driven culling, then foliage.
   **Fixed** by Foliage: the grass is one component scattering about 50,000 tufts over the ground, culled on the GPU.
-  Still missing: wind, and painting where it grows (it goes by slope and height).
+  Wind and painting where it grows have since arrived. The benchmark flight passes the grass mostly from above its
+  fade distance (about 121 tufts drawn a frame), so it measures foliage little: a low pass through the terraces would.
 - **A night with no moonlight to speak of.** The gradient sky lights the valley too little to read its shape, and
   there's no fog to give distance. → Proposed: fog, HDR skies.
